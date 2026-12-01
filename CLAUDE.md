@@ -2,10 +2,8 @@
 
 Rust-Crate: generische Bausteine für Search-, Optimization- und
 Constraint-Algorithmen hinter einer einheitlichen, Trait-basierten API.
-Konzept & Herkunft: `README.md`. Umsetzungsplan: `plan/`.
-
-Projektname (Repo) und voraussichtlicher crates.io-Paketname sind
-identisch, `pathwise` — vor Veröffentlichung Verfügbarkeit erneut prüfen.
+Auf crates.io als `pathwise` veröffentlicht. Konzept & Herkunft: `README.md`.
+Umsetzungsplan: `plan/` (gitignored).
 
 ## Positionierung (siehe `plan/01-concept.md` für Details)
 
@@ -20,21 +18,10 @@ API (`Problem`-Trait), Tests, Benchmarks und dokumentierten Trade-offs.
 Nichts implementieren, was `std` oder ein etabliertes Crate bereits gut
 löst.
 
-## Architektur (Arbeitstitel, siehe `plan/01-concept.md` für Details)
-
-```
-core (Problem-Trait: State, Move, Cost, Score)
- ├── search (bfs, dfs, iddfs, ucs, best_first, astar, beam_search)
- └── optimization (branch_and_bound, hill_climbing, local_search,
-       simulated_annealing)
-constraint (backtracking, forward_checking, propagation, AC-3, MRV, LCV)
-graph (topological_sort; matching/flow/coloring später)
-```
-
-Langfristige Stoßrichtung: `pathwise` bleibt die unterste, generische
-Schicht des Stapels `pathwise → unifier → schedulr → Anwendungen`.
-CSP-spezifische Solver und Scheduling-Domänenmodelle gehören in die
-darüberliegenden Crates; siehe `plan/DECISIONS.md`.
+`pathwise` bleibt die unterste, generische Schicht des Stapels
+`pathwise → unifier → schedulr → Anwendungen`. CSP-spezifische Solver und
+Scheduling-Domänenmodelle gehören in die darüberliegenden Crates; siehe
+`plan/DECISIONS.md`.
 
 ## Arbeitsweise
 
@@ -45,15 +32,8 @@ darüberliegenden Crates; siehe `plan/DECISIONS.md`.
 
 ## Feste Regeln
 
-- Lizenz: **MIT**, von Anfang an (`Cargo.toml`: `license = "MIT"`).
+- Lizenz: **MIT**.
 - Kein `unsafe` ohne expliziten Grund und Kommentar.
-- Nichts implementieren, wofür `std` oder ein etabliertes Crate bereits
-  eine gute Lösung bietet (siehe Scope-Prinzip in `plan/01-concept.md`).
 - Jede veröffentlichte Funktion dokumentiert Komplexität, Voraussetzungen
   (z. B. zulässige Heuristik bei A*) und Referenz (Originalpaper/CLRS),
   nicht nur eine Kurzbeschreibung.
-
-## Definition of Done
-
-Noch nicht definiert — Konzeptphase. Wird pro Phase in `plan/0N-*.md`
-festgelegt, sobald mit der Implementierung begonnen wird.
